@@ -4,14 +4,14 @@
 
 # Mystify
 
-**A fast, native Windows player for your Spotify library and local music, built in Rust.**
+**A fast, native Spotify client for Windows and Linux, built in Rust.**
 
 [![Latest release](https://img.shields.io/github/v/release/Angelydapeely56/Mystify?style=flat-square&color=b69aff&label=release)](https://github.com/Angelydapeely56/Mystify/releases/latest)
-[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%2F%2011-3787e5?style=flat-square)](#install)
+[![Windows & Linux](https://img.shields.io/badge/Platform-Windows%20%2F%20Linux-3787e5?style=flat-square)](#install)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-dea584?style=flat-square)](#build-from-source)
 [![MIT license](https://img.shields.io/badge/license-MIT-48c6a9?style=flat-square)](LICENSE)
 
-[**Download for Windows**](https://github.com/Angelydapeely56/Mystify/releases/latest) · [What's new](RELEASE_NOTES.md) · [Features](#features) · [Extensions](#extensions) · [Make a theme](docs/themes.md) · [Build from source](#build-from-source)
+[**Download / Install**](#install) · [What's new](RELEASE_NOTES.md) · [Features](#features) · [Extensions](#extensions) · [Make a theme](docs/themes.md) · [Build from source](#build-from-source)
 
 </div>
 
@@ -21,11 +21,11 @@
 
 Mystify puts your music, synced lyrics, queue, Friend Activity, and listening stats in one native window. Pin your library beside an album, unpin it to auto-hide on hover, resize the right panel to fit your workflow, or switch to the mini-player while you work. The interface renders directly on the GPU in Rust — with no Electron, no Chromium, and fast startup.
 
-## What's new in 0.6.9
+## What's new in 0.6.8
 
 | Highlight | How it works |
 | --- | --- |
-| **Native Friend Activity with clickable links** | Open **Listening activity** from the bottom bar's `...` menu (or drag it onto any of the 3 player bar button slots!) to see what friends are playing in real time — click a friend's avatar/name, track title, artist, or playlist/album context independently. |
+| **Native Friend Activity** | Open **Listening activity** from the bottom bar's `...` menu (or drag it onto any of the 3 player bar button slots!) to see what friends are playing in real time — polls only while open and links straight to their playlist, album, artist, or profile. |
 | **Touchscreen support** | Tap buttons, rows, and tabs reliably, swipe to scroll with smooth inertial coasting, drag sliders directly, or long-press for context menus. |
 | **Clean Loud normalization & smooth limiter** | Peak-aware normalization across **Quiet**, **Normal**, and **Loud** paired with a zero-latency soft-knee look-ahead limiter prevents bass clipping and pumping at 100% volume. |
 | **Rearrange library & playlists** | Drag and drop playlists or folders in the sidebar (**Custom order**), drop playlists straight into folders, and drag songs up or down inside your own playlists. |
@@ -36,14 +36,29 @@ See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full changelog.
 
 ## Install
 
+### Windows
 1. Open [the latest release](https://github.com/Angelydapeely56/Mystify/releases/latest). Download **Mystify-\*-Setup.exe** to install or **Mystify-\*-Portable.exe** to run without installing.
 2. Windows builds are unsigned. In PowerShell, verify the download by comparing its hash with the matching line in **SHA256SUMS.txt** on the release page (discard the file if they differ):
    ```powershell
-   Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mystify-0.6.9-Setup.exe'
+   Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mystify-0.6.8-Setup.exe'
    ```
 3. Run the verified file, sign in with Spotify, and select **This computer** in Devices for local playback. Some features require Spotify Premium.
 
-**Upgrading from an earlier Stopify build?** Mystify automatically hands off to/from previous `Stopify.exe` instances and migrates your existing profile to `%LOCALAPPDATA%\mystify` on first launch if that folder is free. Installed and portable builds share that profile.
+### Debian / Linux (.deb)
+1. Clone the repository and run the build script to create a `.deb` package:
+   ```bash
+   git clone https://github.com/Angelydapeely56/Mystify.git
+   cd Mystify
+   ./make-deb.sh
+   ```
+2. Install the generated `.deb` package:
+   ```bash
+   sudo dpkg -i mystify_0.6.8_amd64.deb
+   sudo apt-get install -f
+   ```
+3. Launch Mystify from your application menu or by running `mystify` in your terminal.
+
+**Upgrading from an earlier Stopify build?** Mystify automatically hands off to/from previous `Stopify.exe` instances and migrates your existing profile to `%LOCALAPPDATA%\mystify` (or `~/.config/mystify` on Linux) on first launch.
 
 ## Make it yours
 
